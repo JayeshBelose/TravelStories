@@ -7,7 +7,7 @@ import {
     Lock,
     Image as ImageIcon,
 } from "lucide-react";
-import { useEffect, useState, useRef, useCallback, useMemo, memo } from "react";
+import { useEffect, useState, useRef, useCallback, useMemo } from "react";
 import UserItineraryListOverlay from "./UserItineraryListOverlay";
 import ItineraryThumbnail from "./ItineraryThumbnail";
 import ErrorState from "@/components/common/ErrorState";
@@ -434,14 +434,14 @@ export default function ItineraryOverlay({
         <>
             {/* Backdrop */}
             <div
-                className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-end p-4 z-50"
+                className="fixed inset-0 bg-primary/60 backdrop-blur-[2px] flex items-center justify-end p-0 md:p-4 z-50"
                 onClick={onClose}
             >
                 {/* Panel */}
                 <div
                     ref={dialogRef}
                     tabIndex={-1}
-                    className="bg-white w-full max-w-lg h-[calc(100vh-2rem)] rounded-2xl overflow-hidden flex flex-col shadow-2xl"
+                    className="bg-white w-full max-w-none md:max-w-lg h-dvh md:h-[calc(100dvh-2rem)] rounded-none md:rounded-2xl overflow-hidden flex flex-col shadow-2xl"
                     onClick={(e) => e.stopPropagation()}
                     role="dialog"
                     aria-modal="true"
@@ -703,7 +703,7 @@ export default function ItineraryOverlay({
                                                                     </div>
 
                                                                     {/* Location */}
-                                                                    <div className="flex-1 bg-gray-50 border border-gray-100 rounded-xl p-3.5 mb-3">
+                                                                    <div className="flex-1 bg-gray-50 border border-gray-200 rounded-xl p-3.5 mb-3">
                                                                         <h5 className="text-sm font-semibold text-gray-900 mb-0.5 font-primary">
                                                                             {
                                                                                 location.locationName

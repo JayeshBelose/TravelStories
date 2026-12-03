@@ -270,7 +270,7 @@ class FollowServiceTest {
         when(firstFollow.getFollower()).thenReturn(firstFollower);
         when(secondFollow.getFollower()).thenReturn(secondFollower);
 
-        when(followRepository.findFollowers(followingId))
+        when(followRepository.findFollowersExcludingAdmins(followingId))
                 .thenReturn(List.of(firstFollow, secondFollow));
 
         List<FollowResponseDto> result =
@@ -288,13 +288,13 @@ class FollowServiceTest {
         assertThat(result.get(1).getUsername())
                 .isEqualTo("bob");
 
-        verify(followRepository).findFollowers(followingId);
+        verify(followRepository).findFollowersExcludingAdmins(followingId);
     }
 
     @Test
     void shouldReturnEmptyListWhenUserHasNoFollowers() {
 
-        when(followRepository.findFollowers(followingId))
+        when(followRepository.findFollowersExcludingAdmins(followingId))
                 .thenReturn(List.of());
 
         List<FollowResponseDto> result =
@@ -302,7 +302,7 @@ class FollowServiceTest {
 
         assertThat(result).isEmpty();
 
-        verify(followRepository).findFollowers(followingId);
+        verify(followRepository).findFollowersExcludingAdmins(followingId);
     }
 
     // ---------------------------------------------------------
@@ -330,7 +330,7 @@ class FollowServiceTest {
         when(firstFollow.getFollowing()).thenReturn(firstFollowing);
         when(secondFollow.getFollowing()).thenReturn(secondFollowing);
 
-        when(followRepository.findFollowing(followerId))
+        when(followRepository.findFollowingExcludingAdmins(followerId))
                 .thenReturn(List.of(firstFollow, secondFollow));
 
         List<FollowResponseDto> result =
@@ -348,13 +348,13 @@ class FollowServiceTest {
         assertThat(result.get(1).getUsername())
                 .isEqualTo("david");
 
-        verify(followRepository).findFollowing(followerId);
+        verify(followRepository).findFollowingExcludingAdmins(followerId);
     }
 
     @Test
     void shouldReturnEmptyListWhenUserFollowsNobody() {
 
-        when(followRepository.findFollowing(followerId))
+        when(followRepository.findFollowingExcludingAdmins(followerId))
                 .thenReturn(List.of());
 
         List<FollowResponseDto> result =
@@ -362,6 +362,49 @@ class FollowServiceTest {
 
         assertThat(result).isEmpty();
 
-        verify(followRepository).findFollowing(followerId);
+        verify(followRepository).findFollowingExcludingAdmins(followerId);
+    }
+
+    // ---------------------------------------------------------
+    // Admin visibility
+    // ---------------------------------------------------------
+
+    @Test
+    void shouldRejectFollowingAdminAccountForNonAdmin() {
+
+        when(followRepository.existsByFollowerUserIdAndFollowingUserId(
+                followerId,
+                followingId
+        )).thenReturn(false);
+
+        when(userRepository.findById(followerId))
+                .thenReturn(Optional.of(follower));
+
+        when(userRepository.findById(followingId))
+                .thenReturn(Optional.of(following));
+
+        when(following.isAdmin()).thenReturn(true);
+        when(authorizationService.isCurrentUserAdmin()).thenReturn(false);
+
+        assertThatThrownBy(() ->
+                followService.follow(followerId, followingId))
+                .isInstanceOf(ResourceNotFoundException.class)
+                .hasMessage("Following user not found.");
+
+        verify(followRepository, never()).save(any(Follow.class));
+    }
+
+    @Test
+    void shouldReturnUnfilteredFollowersForAdminViewer() {
+
+        when(authorizationService.isCurrentUserAdmin()).thenReturn(true);
+        when(followRepository.findFollowers(followingId))
+                .thenReturn(List.of());
+
+        assertThat(followService.getFollowers(followingId)).isEmpty();
+
+        verify(followRepository).findFollowers(followingId);
+        verify(followRepository, never())
+                .findFollowersExcludingAdmins(followingId);
     }
 }

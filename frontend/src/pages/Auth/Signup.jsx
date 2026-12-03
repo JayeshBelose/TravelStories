@@ -1,3 +1,4 @@
+import logo from "@/assets/icons/travel_stories_icon.svg";
 import { useState } from "react";
 import {
     Eye,
@@ -16,6 +17,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { signupSchema } from "../../schemas/authSchemas";
 import { signupService } from "@/services/authService";
 import { ui } from "@/styles/uiPrimitives";
+import { hasRole } from "@/utils/roles";
 
 export default function Signup() {
     const navigate = useNavigate();
@@ -60,7 +62,7 @@ export default function Signup() {
                 });
 
                 setTimeout(() => {
-                    navigate(role === "ADMIN" ? "/admin" : "/user");
+                    navigate(hasRole({ role }, "admin") ? "/admin" : "/user");
                 }, 1000);
             } else {
                 toast.update(loadingToast, {
@@ -70,7 +72,7 @@ export default function Signup() {
                     autoClose: 3000,
                 });
             }
-        } catch (_error) {
+        } catch {
             toast.update(loadingToast, {
                 render: "Unable to create your account. Please try again.",
                 type: "error",
@@ -89,6 +91,11 @@ export default function Signup() {
             <div className="w-full max-w-sm">
                 {/* Header */}
                 <div className="text-center mb-8">
+                    <img
+                        src={logo}
+                        alt="Travel Stories"
+                        className="mx-auto mb-4 h-10 w-10"
+                    />
                     <h1 className="text-2xl font-bold text-gray-900 font-primary tracking-tight mb-1">
                         Create an account
                     </h1>
@@ -100,7 +107,7 @@ export default function Signup() {
                 {/* Card */}
                 <form
                     onSubmit={handleSubmit(handleSignup)}
-                    className="bg-white border border-gray-100 rounded-2xl shadow-sm p-8 space-y-4"
+                    className="bg-white border border-gray-200 rounded-2xl shadow-sm p-8 space-y-4"
                 >
                     {/* Username */}
                     <div>
@@ -139,7 +146,7 @@ export default function Signup() {
                         {errors.username && (
                             <p
                                 id="signup-username-error"
-                                className="text-xs text-red-400 mt-1"
+                                className="text-xs text-red-600 mt-1"
                             >
                                 {errors.username.message}
                             </p>
@@ -183,7 +190,7 @@ export default function Signup() {
                         {errors.email && (
                             <p
                                 id="signup-email-error"
-                                className="text-xs text-red-400 mt-1"
+                                className="text-xs text-red-600 mt-1"
                             >
                                 {errors.email.message}
                             </p>
@@ -247,7 +254,7 @@ export default function Signup() {
                         {errors.password && (
                             <p
                                 id="signup-password-error"
-                                className="text-xs text-red-400 mt-1"
+                                className="text-xs text-red-600 mt-1"
                             >
                                 {errors.password.message}
                             </p>
@@ -262,7 +269,7 @@ export default function Signup() {
                             ${
                                 !isSubmitting
                                     ? "bg-gray-900 hover:bg-gray-700 text-white cursor-pointer"
-                                    : "bg-gray-100 text-gray-300 cursor-not-allowed"
+                                    : "bg-gray-100 text-gray-400 cursor-not-allowed"
                             }`}
                     >
                         {isSubmitting ? (

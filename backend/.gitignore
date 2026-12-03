@@ -42,3 +42,5 @@ build/
 
 ### Mac OS ###
 .DS_Store
+### Build output containing resolved config/secrets ###
+BOOT-INF/

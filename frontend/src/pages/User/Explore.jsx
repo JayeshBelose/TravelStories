@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import {
+    ArrowUpDown,
     Filter,
     Search,
     X,
@@ -272,28 +273,19 @@ export default function Explore() {
         <div className="min-h-screen">
             {/* Header */}
             <div className="mb-8">
-                <div className="flex items-start justify-between gap-6 mb-6">
-                    <div>
-                        <h1 className="text-3xl font-bold text-gray-900 font-primary tracking-tight mb-1">
-                            Explore
-                        </h1>
-                        <p className="text-sm text-gray-400">
-                            Discover trips shared by the community
-                        </p>
-                    </div>
-                </div>
+                <h1 className="sr-only">Explore</h1>
 
                 {/* Search + Filters row */}
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-nowrap md:flex-wrap gap-2 md:gap-3">
                     {/* Search */}
                     <div
-                        className={`${ui.searchContainer} flex-1 min-w-56 flex items-center gap-2.5`}
+                        className={`${ui.searchContainer} flex-1 min-w-0 md:min-w-56 flex items-center gap-2.5`}
                     >
                         <input
                             type="text"
                             placeholder="Search by title or place…"
                             aria-label="Search itineraries"
-                            className="w-full bg-transparent outline-none text-sm text-gray-700 placeholder:text-gray-300"
+                            className="w-full bg-transparent outline-none text-sm text-gray-700 placeholder:text-gray-400"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             onKeyDown={(e) => {
@@ -339,15 +331,19 @@ export default function Explore() {
                             }}
                             aria-expanded={openSort}
                             aria-haspopup="menu"
-                            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-medium shadow-sm transition-colors cursor-pointer
+                            aria-label={sortLabel}
+                            className={`flex items-center gap-2 px-3 md:px-4 py-2.5 rounded-xl border text-sm font-medium shadow-sm transition-colors cursor-pointer
                                 ${
                                     sortActive
                                         ? "bg-gray-900 text-white border-gray-900"
                                         : "bg-white text-gray-600 border-gray-200 hover:border-gray-400"
                                 }`}
                         >
-                            <Filter size={13} />
-                            {sortLabel}
+                            <ArrowUpDown size={16} className="md:hidden" />
+                            <Filter size={13} className="hidden md:block" />
+                            <span className="hidden md:inline">
+                                {sortLabel}
+                            </span>
                         </button>
                         {openSort && (
                             <div className="absolute right-0 mt-2 w-44 bg-white rounded-xl border border-gray-100 shadow-lg z-20 overflow-hidden py-1">
@@ -381,15 +377,19 @@ export default function Explore() {
                             }}
                             aria-expanded={openType}
                             aria-haspopup="menu"
-                            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-medium shadow-sm transition-colors cursor-pointer
+                            aria-label={typeLabel}
+                            className={`flex items-center gap-2 px-3 md:px-4 py-2.5 rounded-xl border text-sm font-medium shadow-sm transition-colors cursor-pointer
                                 ${
                                     typeActive
                                         ? "bg-gray-900 text-white border-gray-900"
                                         : "bg-white text-gray-600 border-gray-200 hover:border-gray-400"
                                 }`}
                         >
-                            <Filter size={13} />
-                            {typeLabel}
+                            <Filter size={16} className="md:hidden" />
+                            <Filter size={13} className="hidden md:block" />
+                            <span className="hidden md:inline">
+                                {typeLabel}
+                            </span>
                         </button>
                         {openType && (
                             <div className="absolute right-0 mt-2 w-44 bg-white rounded-xl border border-gray-100 shadow-lg z-20 overflow-hidden py-1 max-h-56 overflow-y-auto">
@@ -479,9 +479,9 @@ export default function Explore() {
                 <div
                     aria-busy="true"
                     aria-label="Loading itineraries"
-                    className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+                    className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
                 >
-                    {Array.from({ length: 6 }).map((_, i) => (
+                    {Array.from({ length: 12 }).map((_, i) => (
                         <div
                             key={i}
                             className="rounded-2xl overflow-hidden border border-gray-100 shadow-sm"
@@ -533,7 +533,7 @@ export default function Explore() {
                 </div>
             ) : (
                 <>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
+                    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {itineraries.map((itinerary) => (
                             <ItineraryCard
                                 key={itinerary.itineraryId}

@@ -323,7 +323,7 @@ class UserServiceTest {
         when(user.getUsername()).thenReturn("testuser");
         when(user.getEmail()).thenReturn("test@example.com");
 
-        when(userRepository.findAll())
+        when(userRepository.findAllNonAdmins())
                 .thenReturn(List.of(user));
 
         List<Object[]> followerCounts = Collections.singletonList(
@@ -350,7 +350,7 @@ class UserServiceTest {
         assertThat(result.get(0).getFollowersCount()).isEqualTo(4L);
         assertThat(result.get(0).getFollowingCount()).isEqualTo(2L);
 
-        verify(userRepository).findAll();
+        verify(userRepository).findAllNonAdmins();
 
         verify(followRepository).countFollowersByUserIds(
                 ArgumentMatchers.<List<UUID>>any()
@@ -858,5 +858,58 @@ class UserServiceTest {
 
         verify(userRepository)
                 .delete(user);
+    }
+
+    // ---------------------------------------------------------
+    // Admin visibility
+    // ---------------------------------------------------------
+
+    @Test
+    void shouldHideAdminFromNonAdminWhenGettingUserById() {
+        when(user.isAdmin()).thenReturn(true);
+        when(authorizationService.isCurrentUserAdmin()).thenReturn(false);
+        when(userRepository.findById(userId)).thenReturn(Optional.of(user));
+
+        assertThatThrownBy(() -> userService.getUserById(userId))
+                .isInstanceOf(ResourceNotFoundException.class)
+                .hasMessage("User not found.");
+
+        verifyNoInteractions(followRepository);
+    }
+
+    @Test
+    void shouldHideAdminFromNonAdminWhenGettingUserByName() {
+        when(user.isAdmin()).thenReturn(true);
+        when(authorizationService.isCurrentUserAdmin()).thenReturn(false);
+        when(userRepository.findByUsername("root")).thenReturn(user);
+
+        assertThatThrownBy(() -> userService.getUserByName("root"))
+                .isInstanceOf(ResourceNotFoundException.class)
+                .hasMessage("User not found.");
+
+        verifyNoInteractions(followRepository);
+    }
+
+    @Test
+    void shouldAllowAdminViewerToGetAdminUserById() {
+        when(user.getUserId()).thenReturn(userId);
+        when(user.isAdmin()).thenReturn(true);
+        when(authorizationService.isCurrentUserAdmin()).thenReturn(true);
+        when(userRepository.findById(userId)).thenReturn(Optional.of(user));
+
+        UserResponseDto result = userService.getUserById(userId);
+
+        assertThat(result.getUserId()).isEqualTo(userId);
+    }
+
+    @Test
+    void shouldListAllUsersForAdminViewer() {
+        when(authorizationService.isCurrentUserAdmin()).thenReturn(true);
+        when(userRepository.findAll()).thenReturn(List.of());
+
+        assertThat(userService.getAllUsers()).isEmpty();
+
+        verify(userRepository).findAll();
+        verify(userRepository, never()).findAllNonAdmins();
     }
 }

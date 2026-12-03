@@ -1,4 +1,4 @@
-import { Globe, Pencil, Tag, Trash } from "lucide-react";
+import { Globe, Lock, Pencil, Tag, Trash } from "lucide-react";
 import { memo } from "react";
 
 function ItineraryTableRow({

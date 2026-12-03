@@ -25,8 +25,16 @@ public interface UserRepository extends JpaRepository<User, UUID> {
     @Query("""
             SELECT u FROM User u
             WHERE LOWER(u.username) LIKE LOWER(CONCAT('%', :query, '%'))
+            AND LOWER(u.role) <> 'admin'
+            ORDER BY u.username
         """)
-    List<User> searchUsers(String query, Pageable pageable);
+    List<User> searchUsers(@Param("query") String query, Pageable pageable);
+
+    /**
+     * Community-visible users: everyone except admin accounts.
+     */
+    @Query("SELECT u FROM User u WHERE LOWER(u.role) <> 'admin' ORDER BY u.username")
+    List<User> findAllNonAdmins();
 
     @Query("""
                 SELECT u FROM User u

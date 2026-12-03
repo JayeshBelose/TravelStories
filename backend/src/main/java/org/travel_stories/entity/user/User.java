@@ -21,6 +21,8 @@ import java.util.*;
 @Table(name = "app_user")
 public class User {
 
+    public static final String ADMIN_ROLE = "admin";
+
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(
@@ -113,5 +115,12 @@ public class User {
             orphanRemoval = true
     )
     private ProfilePicture profilePicture;
+
+    /**
+     * Role-based visibility helper. Not persisted.
+     */
+    public boolean isAdmin() {
+        return ADMIN_ROLE.equalsIgnoreCase(role);
+    }
 
 }

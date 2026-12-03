@@ -13,7 +13,7 @@ const DayCard = memo(function DayCard({
     setDays,
 }) {
     return (
-        <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden">
+        <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">
             <div className="flex items-center justify-between px-4 py-3 bg-gray-50 border-b border-gray-100">
                 <span className="text-xs font-semibold text-gray-500 uppercase tracking-widest">
                     Day {dayIndex + 1}

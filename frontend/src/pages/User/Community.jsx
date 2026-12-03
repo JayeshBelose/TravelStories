@@ -314,15 +314,7 @@ export default function Community() {
 
     return (
         <div>
-            {/* Header */}
-            <div className="mb-8">
-                <h1 className="text-3xl font-bold font-primary text-gray-900 tracking-tight mb-1">
-                    Community
-                </h1>
-                <p className="text-sm text-gray-400">
-                    Connect with fellow travelers
-                </p>
-            </div>
+            <h1 className="sr-only">Community</h1>
 
             {/* Search */}
             <div ref={searchRef} className="relative mb-8">
@@ -337,7 +329,7 @@ export default function Community() {
                         placeholder="Search travelers to connect with…"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        className="w-full bg-transparent outline-none text-sm text-gray-700 placeholder:text-gray-300"
+                        className="w-full bg-transparent outline-none text-sm text-gray-700 placeholder:text-gray-400"
                         aria-label="Search travelers"
                     />
 
@@ -363,7 +355,7 @@ export default function Community() {
 
                 {/* Search Results Dropdown */}
                 {searchOpen && (
-                    <div className="absolute w-full bg-white border border-gray-100 rounded-xl shadow-xl mt-2 max-h-64 overflow-y-auto z-50 py-1">
+                    <div className="absolute w-full bg-white border border-gray-200 rounded-xl shadow-xl mt-2 max-h-64 overflow-y-auto z-50 py-1">
                         {searchError ? (
                             <ErrorState
                                 title="Unable to search users"
@@ -535,7 +527,7 @@ export default function Community() {
                     {Array.from({ length: 4 }).map((_, i) => (
                         <div
                             key={i}
-                            className="flex items-center justify-between px-4 py-3 bg-white border border-gray-100 rounded-xl"
+                            className="flex items-center justify-between px-4 py-3 bg-white border border-gray-200 rounded-xl"
                         >
                             <div className="flex items-center gap-3 flex-1 min-w-0">
                                 <Skeleton className="w-11 h-11 rounded-full flex-shrink-0" />
@@ -587,7 +579,7 @@ export default function Community() {
                         return (
                             <div
                                 key={user.userId}
-                                className="flex items-center justify-between px-4 py-3 bg-white border border-gray-100 rounded-xl hover:border-gray-200 hover:shadow-sm transition-all"
+                                className="flex items-center justify-between px-4 py-3 bg-white border border-gray-200 rounded-xl hover:border-gray-200 hover:shadow-sm transition-all"
                             >
                                 {/* User info */}
 

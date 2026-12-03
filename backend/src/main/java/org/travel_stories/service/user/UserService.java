@@ -181,6 +181,8 @@ public class UserService {
                     );
                 });
 
+        requireVisibleToViewer(user);
+
         return map(user);
     }
 
@@ -201,13 +203,37 @@ public class UserService {
             );
         }
 
+        requireVisibleToViewer(user);
+
         return map(user);
+    }
+
+
+    /**
+     * Admin accounts are hidden from everyone except admins. A hidden account
+     * is reported exactly like a missing one so it cannot be probed.
+     */
+    private void requireVisibleToViewer(User user) {
+
+        if (user.isAdmin() && !authorizationService.isCurrentUserAdmin()) {
+
+            log.warn(
+                    "Non-admin viewer attempted to fetch a non-community account, userId={}",
+                    user.getUserId()
+            );
+
+            throw new ResourceNotFoundException(
+                    "User not found."
+            );
+        }
     }
 
 
     public List<UserResponseDto> getAllUsers() {
 
-        List<User> users = userRepository.findAll();
+        List<User> users = authorizationService.isCurrentUserAdmin()
+                ? userRepository.findAll()
+                : userRepository.findAllNonAdmins();
 
         return mapUsers(users);
     }

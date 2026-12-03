@@ -400,7 +400,41 @@ public class ItineraryService {
                                 )
                         );
 
+        if (!canView(itinerary)) {
+            throw new ResourceNotFoundException("Itinerary not found.");
+        }
+
         return map(itinerary);
+    }
+
+
+    /**
+     * Private itineraries are visible only to their creator, members and admins.
+     */
+    private boolean canView(Itinerary itinerary) {
+
+        if (itinerary.isPublic() || authorizationService.isCurrentUserAdmin()) {
+            return true;
+        }
+
+        return authorizationService.findAuthenticatedUser()
+                .map(viewer -> viewer.getUserId().equals(itinerary.getCreatedBy().getUserId())
+                        || itinerary.getMembers().stream().anyMatch(member ->
+                        member.getUser().getUserId().equals(viewer.getUserId())))
+                .orElse(false);
+    }
+
+
+    /**
+     * True when the viewer may see every itinerary related to userId
+     * (their own account or an admin); others only see public ones.
+     */
+    private boolean seesAllOf(UUID userId) {
+
+        return authorizationService.isCurrentUserAdmin()
+                || authorizationService.findAuthenticatedUser()
+                .map(viewer -> viewer.getUserId().equals(userId))
+                .orElse(false);
     }
 
 
@@ -409,6 +443,7 @@ public class ItineraryService {
 
         return itineraryRepository.findAllByTypeTypeId(typeId)
                 .stream()
+                .filter(Itinerary::isPublic)
                 .map(this::mapToListResponse)
                 .collect(Collectors.toList());
     }
@@ -437,9 +472,11 @@ public class ItineraryService {
                 )
         );
 
-        return itineraryRepository
-                .findAllByCreatedByUserId(userId, pageable)
-                .map(this::mapToListResponse);
+        Page<Itinerary> result = seesAllOf(userId)
+                ? itineraryRepository.findAllByCreatedByUserId(userId, pageable)
+                : itineraryRepository.findPublicByCreatedByUserId(userId, pageable);
+
+        return result.map(this::mapToListResponse);
     }
 
 
@@ -466,9 +503,11 @@ public class ItineraryService {
                 )
         );
 
-        return itineraryRepository
-                .findAllByMemberUserId(userId, pageable)
-                .map(this::mapToListResponse);
+        Page<Itinerary> result = seesAllOf(userId)
+                ? itineraryRepository.findAllByMemberUserId(userId, pageable)
+                : itineraryRepository.findPublicByMemberUserId(userId, pageable);
+
+        return result.map(this::mapToListResponse);
     }
 
 
@@ -495,9 +534,11 @@ public class ItineraryService {
                 )
         );
 
-        return itineraryRepository
-                .findAllBySavedUserId(userId, pageable)
-                .map(this::mapToListResponse);
+        Page<Itinerary> result = seesAllOf(userId)
+                ? itineraryRepository.findAllBySavedUserId(userId, pageable)
+                : itineraryRepository.findPublicBySavedUserId(userId, pageable);
+
+        return result.map(this::mapToListResponse);
     }
 
 
@@ -506,6 +547,7 @@ public class ItineraryService {
 
         return itineraryRepository.findMostSavedItineraries()
                 .stream()
+                .filter(Itinerary::isPublic)
                 .map(this::mapToListResponse)
                 .collect(Collectors.toList());
     }
@@ -516,6 +558,7 @@ public class ItineraryService {
 
         return itineraryRepository.findMostLikedItineraries()
                 .stream()
+                .filter(Itinerary::isPublic)
                 .map(this::mapToListResponse)
                 .collect(Collectors.toList());
     }

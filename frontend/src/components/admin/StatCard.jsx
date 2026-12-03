@@ -4,7 +4,7 @@ import { Skeleton } from "../ui/skeleton";
 
 function StatCard({ title, value, icon: Icon, color, loading, error }) {
     return (
-        <div className="bg-white border border-gray-100 rounded-2xl p-5 flex items-center justify-between shadow-sm">
+        <div className="bg-white border border-gray-200 rounded-2xl p-5 flex items-center justify-between shadow-sm">
             <div>
                 <p className={`${ui.sectionLabel} mb-1`}>{title}</p>
 
@@ -14,7 +14,7 @@ function StatCard({ title, value, icon: Icon, color, loading, error }) {
                         aria-label={`Loading ${title}`}
                     />
                 ) : error ? (
-                    <p className="text-xs font-medium text-red-400">
+                    <p className="text-xs font-medium text-red-600">
                         Unavailable
                     </p>
                 ) : (

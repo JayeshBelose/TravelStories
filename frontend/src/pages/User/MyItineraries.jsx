@@ -377,16 +377,41 @@ export default function MyItineraries() {
 
     return (
         <div>
-            {/* Header */}
-            <div className="flex items-start justify-between mb-8">
-                <div>
-                    <h1 className="text-3xl font-bold font-primary text-gray-900 tracking-tight mb-1">
-                        My Itineraries
-                    </h1>
+            <h1 className="sr-only">My Itineraries</h1>
 
-                    <p className="text-sm text-gray-400">
-                        Manage your travel stories
-                    </p>
+            {/* Tabs + New Itinerary */}
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-gray-100 mb-6">
+                <div className="flex gap-1">
+                    {TABS.map((tab) => (
+                        <button
+                            key={tab.key}
+                            type="button"
+                            onClick={() => setActiveTab(tab.key)}
+                            className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors cursor-pointer
+                        ${
+                            activeTab === tab.key
+                                ? "border-gray-900 text-gray-900"
+                                : "border-transparent text-gray-400 hover:text-gray-600"
+                        }`}
+                        >
+                            <tab.icon size={14} />
+
+                            {tab.label}
+
+                            <span
+                                className={`text-xs px-1.5 py-0.5 rounded-full font-semibold
+                        ${
+                            activeTab === tab.key
+                                ? "bg-gray-900 text-white"
+                                : "bg-gray-100 text-gray-400"
+                        }`}
+                            >
+                                {tab.key === "created"
+                                    ? createdItineraries.length
+                                    : savedItineraries.length}
+                            </span>
+                        </button>
+                    ))}
                 </div>
 
                 {activeTab === "created" && (
@@ -397,46 +422,12 @@ export default function MyItineraries() {
                             setOpenView(false);
                             setOpenCreate(true);
                         }}
-                        className="flex items-center gap-2 bg-gray-900 hover:bg-gray-700 text-white text-sm font-medium px-5 py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer"
+                        className="mb-2 flex items-center gap-2 bg-gray-900 hover:bg-gray-700 text-white text-sm font-medium px-5 py-2 rounded-xl shadow-sm transition-colors cursor-pointer"
                     >
                         <Plus size={15} />
                         New Itinerary
                     </button>
                 )}
-            </div>
-
-            {/* Tabs */}
-            <div className="flex gap-1 border-b border-gray-100 mb-6">
-                {TABS.map((tab) => (
-                    <button
-                        key={tab.key}
-                        type="button"
-                        onClick={() => setActiveTab(tab.key)}
-                        className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors cursor-pointer
-                        ${
-                            activeTab === tab.key
-                                ? "border-gray-900 text-gray-900"
-                                : "border-transparent text-gray-400 hover:text-gray-600"
-                        }`}
-                    >
-                        <tab.icon size={14} />
-
-                        {tab.label}
-
-                        <span
-                            className={`text-xs px-1.5 py-0.5 rounded-full font-semibold
-                        ${
-                            activeTab === tab.key
-                                ? "bg-gray-900 text-white"
-                                : "bg-gray-100 text-gray-400"
-                        }`}
-                        >
-                            {tab.key === "created"
-                                ? createdItineraries.length
-                                : savedItineraries.length}
-                        </span>
-                    </button>
-                ))}
             </div>
 
             {/* Content */}
@@ -454,12 +445,12 @@ export default function MyItineraries() {
                         <div
                             aria-busy="true"
                             aria-label="Loading itineraries"
-                            className="space-y-4"
+                            className="grid grid-cols-1 lg:grid-cols-2 gap-3"
                         >
-                            {Array.from({ length: 3 }).map((_, i) => (
+                            {Array.from({ length: 4 }).map((_, i) => (
                                 <div
                                     key={i}
-                                    className="flex gap-5 p-5 bg-white border border-gray-100 rounded-2xl"
+                                    className="flex gap-5 p-5 bg-white border border-gray-200 rounded-2xl"
                                 >
                                     <Skeleton className="w-36 h-36 rounded-xl flex-shrink-0" />
 
@@ -534,7 +525,7 @@ export default function MyItineraries() {
 
                 return (
                     <>
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                             {itineraries.map((itinerary) => {
                                 const isCreator =
                                     user?.username === itinerary.createdBy;
@@ -561,7 +552,7 @@ export default function MyItineraries() {
 
                                             handleOpenItinerary(itinerary);
                                         }}
-                                        className="group relative flex gap-5 p-5 bg-white border border-gray-100 rounded-2xl hover:border-gray-200 hover:shadow-sm transition-all cursor-pointer"
+                                        className="group relative flex gap-5 p-5 bg-white border border-gray-200 rounded-2xl hover:border-gray-200 hover:shadow-sm transition-all cursor-pointer"
                                     >
                                         {/* Action buttons */}
                                         <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">

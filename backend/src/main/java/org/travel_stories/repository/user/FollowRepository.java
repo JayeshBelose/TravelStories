@@ -20,6 +20,20 @@ public interface FollowRepository extends JpaRepository<Follow, UUID> {
     @Query("SELECT f FROM Follow f WHERE f.follower.userId = :userId")
     List<Follow> findFollowing(@Param("userId") UUID userId);
 
+    @Query("""
+        SELECT f FROM Follow f
+        WHERE f.following.userId = :userId
+        AND LOWER(f.follower.role) <> 'admin'
+        """)
+    List<Follow> findFollowersExcludingAdmins(@Param("userId") UUID userId);
+
+    @Query("""
+        SELECT f FROM Follow f
+        WHERE f.follower.userId = :userId
+        AND LOWER(f.following.role) <> 'admin'
+        """)
+    List<Follow> findFollowingExcludingAdmins(@Param("userId") UUID userId);
+
     void deleteByFollowerUserId(UUID userId);
 
     void deleteByFollowingUserId(UUID userId);

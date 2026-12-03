@@ -37,6 +37,39 @@ public class AuthorizationService {
     }
 
     /**
+     * Returns the authenticated user, or empty for anonymous requests.
+     */
+    public java.util.Optional<User> findAuthenticatedUser() {
+
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null
+                || !authentication.isAuthenticated()
+                || !(authentication.getPrincipal() instanceof String email)) {
+            return java.util.Optional.empty();
+        }
+
+        return userRepository.findByEmail(email);
+    }
+
+    /**
+     * Whether the current request carries ADMIN authority. Unauthenticated
+     * requests are treated as non-admin. Mirrors the check applied to
+     * /api/admin/** in SecurityConfig.
+     */
+    public boolean isCurrentUserAdmin() {
+
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        return authentication != null
+                && authentication.isAuthenticated()
+                && authentication.getAuthorities().stream()
+                .anyMatch(authority -> "ROLE_ADMIN".equals(authority.getAuthority()));
+    }
+
+    /**
      * Ensures that the authenticated user owns the resource.
      */
     public void verifyOwnership(UUID ownerUserId) {

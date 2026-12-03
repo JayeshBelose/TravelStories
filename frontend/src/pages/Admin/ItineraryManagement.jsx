@@ -267,15 +267,7 @@ export default function ItineraryManagement() {
 
     return (
         <div>
-            {/* Header */}
-            <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-900 font-primary tracking-tight mb-1">
-                    Itinerary Management
-                </h1>
-                <p className="text-sm text-gray-400">
-                    Manage all itineraries on the platform
-                </p>
-            </div>
+            <h1 className="sr-only">Itinerary Management</h1>
 
             {/* Filters Row */}
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mb-5">
@@ -288,7 +280,7 @@ export default function ItineraryManagement() {
                         type="text"
                         aria-label="Search itineraries by title, place or creator"
                         placeholder="Search by title, place or creator…"
-                        className="w-full bg-transparent outline-none text-sm text-gray-700 placeholder:text-gray-300"
+                        className="w-full bg-transparent outline-none text-sm text-gray-700 placeholder:text-gray-400"
                         value={search}
                         onChange={(e) => {
                             setPage(0);
@@ -425,7 +417,7 @@ export default function ItineraryManagement() {
             </div>
 
             {/* Table */}
-            <div className="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden mb-5">
+            <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden mb-5">
                 <div className="overflow-x-auto">
                     <table className="w-full min-w-[1000px] text-sm">
                         <thead>

@@ -59,6 +59,11 @@ public class ItineraryMemberService {
                     return new ResourceNotFoundException("User not found.");
                 });
 
+        if (user.isAdmin() && !authorizationService.isCurrentUserAdmin()) {
+            log.warn("Failed to add member. User {} is not a community account.", userId);
+            throw new ResourceNotFoundException("User not found.");
+        }
+
 
         ItineraryMember itineraryMember = new ItineraryMember();
 

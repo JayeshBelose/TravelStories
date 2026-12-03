@@ -15,6 +15,38 @@ public interface ItineraryRepository extends JpaRepository<Itinerary, UUID> {
 
     List<Itinerary> findAllByTypeTypeId(Long typeId);
 
+    @Query("SELECT i FROM Itinerary i WHERE i.createdBy.userId = :userId AND i.isPublic = true")
+    Page<Itinerary> findPublicByCreatedByUserId(
+            @Param("userId") UUID userId,
+            Pageable pageable
+    );
+
+    @Query("""
+        SELECT i FROM Itinerary i
+        WHERE i.isPublic = true
+        AND EXISTS (
+            SELECT 1 FROM ItineraryMember m
+            WHERE m.itinerary = i AND m.user.userId = :userId
+        )
+        """)
+    Page<Itinerary> findPublicByMemberUserId(
+            @Param("userId") UUID userId,
+            Pageable pageable
+    );
+
+    @Query("""
+        SELECT i FROM Itinerary i
+        WHERE i.isPublic = true
+        AND EXISTS (
+            SELECT 1 FROM SavedItinerary s
+            WHERE s.itinerary = i AND s.user.userId = :userId
+        )
+        """)
+    Page<Itinerary> findPublicBySavedUserId(
+            @Param("userId") UUID userId,
+            Pageable pageable
+    );
+
     Page<Itinerary> findAllByCreatedByUserId(
             UUID userId,
             Pageable pageable

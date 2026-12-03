@@ -266,16 +266,7 @@ export default function Dashboard() {
 
     return (
         <div>
-            {/* Header */}
-            <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-900 font-primary tracking-tight mb-1">
-                    Dashboard
-                </h1>
-
-                <p className="text-sm text-gray-400">
-                    Overview of Travel Stories platform
-                </p>
-            </div>
+            <h1 className="sr-only">Dashboard</h1>
 
             {/* Stat Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
@@ -309,7 +300,7 @@ export default function Dashboard() {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 {/* Weekly Activity */}
-                <div className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
+                <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
                     <div className="flex items-center gap-2 mb-4">
                         <TrendingUp
                             size={14}
@@ -394,7 +385,7 @@ export default function Dashboard() {
                 </div>
 
                 {/* Recent Itineraries */}
-                <div className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
+                <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
                     <div className="flex items-center gap-2 mb-4">
                         <Map
                             size={14}

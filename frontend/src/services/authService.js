@@ -5,10 +5,7 @@ import {
     resetPasswordApi,
     verifyResetOtpApi,
 } from "@/api/authApi";
-import {
-    executeServiceRequest,
-    handleServiceMessageResponse,
-} from "./serviceUtils";
+import { executeServiceRequest } from "./serviceUtils";
 
 export const loginService = async ({ email, password }) => {
     return executeServiceRequest(

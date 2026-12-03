@@ -1,3 +1,4 @@
+import logo from "@/assets/icons/travel_stories_icon.svg";
 import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -46,7 +47,7 @@ const labelClass =
 const iconClass =
     "absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-300 pointer-events-none";
 
-const errorTextClass = "text-xs text-red-400 mt-1";
+const errorTextClass = "text-xs text-red-600 mt-1";
 
 const textButtonClass =
     "text-xs text-gray-400 hover:text-gray-600 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50";
@@ -58,7 +59,7 @@ const submitClass = (disabled) =>
     `w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium transition-colors mt-2 ${
         !disabled
             ? "bg-gray-900 hover:bg-gray-700 text-white cursor-pointer"
-            : "bg-gray-100 text-gray-300 cursor-not-allowed"
+            : "bg-gray-100 text-gray-400 cursor-not-allowed"
     }`;
 
 const ResetPassword = () => {
@@ -256,6 +257,11 @@ const ResetPassword = () => {
             <div className="w-full max-w-sm">
                 {/* Heading */}
                 <div className="text-center mb-8">
+                    <img
+                        src={logo}
+                        alt="Travel Stories"
+                        className="mx-auto mb-4 h-10 w-10"
+                    />
                     <h1 className="text-2xl font-bold text-gray-900 font-primary tracking-tight mb-1">
                         {copy.title}
                     </h1>
@@ -266,7 +272,7 @@ const ResetPassword = () => {
                 {step === "email" && (
                     <form
                         onSubmit={emailForm.handleSubmit(handleSendOtp)}
-                        className="bg-white border border-gray-100 rounded-2xl shadow-sm p-8 space-y-4"
+                        className="bg-white border border-gray-200 rounded-2xl shadow-sm p-8 space-y-4"
                     >
                         <div>
                             <label htmlFor="reset-email" className={labelClass}>
@@ -334,7 +340,7 @@ const ResetPassword = () => {
                 {step === "otp" && (
                     <form
                         onSubmit={handleVerifyOtp}
-                        className="bg-white border border-gray-100 rounded-2xl shadow-sm p-8 space-y-4"
+                        className="bg-white border border-gray-200 rounded-2xl shadow-sm p-8 space-y-4"
                     >
                         <div>
                             <label htmlFor="reset-otp" className={labelClass}>
@@ -431,7 +437,7 @@ const ResetPassword = () => {
                         onSubmit={passwordForm.handleSubmit(
                             handleResetPassword,
                         )}
-                        className="bg-white border border-gray-100 rounded-2xl shadow-sm p-8 space-y-4"
+                        className="bg-white border border-gray-200 rounded-2xl shadow-sm p-8 space-y-4"
                     >
                         {/* New password */}
                         <div>

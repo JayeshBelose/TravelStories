@@ -14,7 +14,7 @@ const LocationCard = memo(function LocationCard({
         `${import.meta.env.VITE_API_BASE_URL}/itineraries/days/locations/images/${imageId}`;
 
     return (
-        <div className="bg-gray-50 border border-gray-100 rounded-xl p-3 space-y-2">
+        <div className="bg-gray-50 border border-gray-200 rounded-xl p-3 space-y-2">
             <div className="flex flex-col lg:flex-row lg:items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-gray-200 text-gray-600 text-[10px] font-bold flex items-center justify-center flex-shrink-0">
                     {locIndex + 1}

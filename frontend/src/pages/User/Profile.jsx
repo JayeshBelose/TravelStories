@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { profileSchema } from "@/schemas/profileSchemas";
@@ -172,19 +172,11 @@ export default function Profile() {
 
     return (
         <div className="max-w-2xl mx-auto">
-            {/* Header */}
-            <div className="mb-8">
-                <h1 className="text-3xl font-bold font-primary text-gray-900 tracking-tight mb-1">
-                    Profile Settings
-                </h1>
-                <p className="text-sm text-gray-400">
-                    Manage your account information
-                </p>
-            </div>
+            <h1 className="sr-only">Profile Settings</h1>
 
             <div className="space-y-4">
                 {/* Avatar Card */}
-                <div className="bg-white border border-gray-100 rounded-2xl p-6">
+                <div className="bg-white border border-gray-200 rounded-2xl p-6">
                     <p className={`${ui.sectionLabel} mb-4`}>Profile Picture</p>
 
                     <div className="flex items-center gap-5">
@@ -290,7 +282,7 @@ export default function Profile() {
                 {/* Info Card */}
                 <form
                     onSubmit={handleSubmit(handleSave)}
-                    className="bg-white border border-gray-100 rounded-2xl p-6 space-y-5"
+                    className="bg-white border border-gray-200 rounded-2xl p-6 space-y-5"
                 >
                     <p className={`${ui.sectionLabel}`}>Account Details</p>
 
@@ -315,7 +307,7 @@ export default function Profile() {
                                     : undefined
                             }
                             autoComplete="username"
-                            className={`w-full border rounded-xl px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-colors disabled:bg-gray-50 disabled:text-gray-400 ${
+                            className={`w-full border rounded-xl px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none transition-colors disabled:bg-gray-50 disabled:text-gray-400 ${
                                 errors.username
                                     ? "border-red-300 focus:border-red-400 bg-red-50/30"
                                     : "border-gray-200 focus:border-gray-400"
@@ -325,7 +317,7 @@ export default function Profile() {
                         {errors.username && (
                             <p
                                 id="profile-username-error"
-                                className="text-xs text-red-400 mt-1"
+                                className="text-xs text-red-600 mt-1"
                             >
                                 {errors.username.message}
                             </p>
@@ -354,7 +346,7 @@ export default function Profile() {
                                     : "profile-bio-count"
                             }
                             maxLength={300}
-                            className={`w-full border rounded-xl px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-colors resize-none disabled:bg-gray-50 disabled:text-gray-400 ${
+                            className={`w-full border rounded-xl px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none transition-colors resize-none disabled:bg-gray-50 disabled:text-gray-400 ${
                                 errors.bio
                                     ? "border-red-300 focus:border-red-400 bg-red-50/30"
                                     : "border-gray-200 focus:border-gray-400"
@@ -364,7 +356,7 @@ export default function Profile() {
                         {errors.bio && (
                             <p
                                 id="profile-bio-error"
-                                className="text-xs text-red-400 mt-1"
+                                className="text-xs text-red-600 mt-1"
                             >
                                 {errors.bio.message}
                             </p>

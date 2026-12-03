@@ -1,4 +1,5 @@
-import { useCallback, useState } from "react";
+import logo from "@/assets/icons/travel_stories_icon.svg";
+import { useState } from "react";
 import { Eye, EyeOff, Mail, Lock, ArrowRight, Loader2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
@@ -8,6 +9,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema } from "../../schemas/authSchemas";
 import { loginService, forgotPasswordService } from "@/services/authService";
 import { ui } from "@/styles/uiPrimitives";
+import { normalizeRole } from "@/utils/roles";
 
 export default function Login() {
     const navigate = useNavigate();
@@ -43,7 +45,7 @@ export default function Login() {
             if (result.success) {
                 login(result.data);
 
-                const role = result.data.user.role;
+                const role = normalizeRole(result.data.user.role);
 
                 toast.update(loadingToast, {
                     render: "Welcome back!",
@@ -108,6 +110,11 @@ export default function Login() {
             <div className="w-full max-w-sm">
                 {/* Wordmark */}
                 <div className="text-center mb-8">
+                    <img
+                        src={logo}
+                        alt="Travel Stories"
+                        className="mx-auto mb-4 h-10 w-10"
+                    />
                     <h1 className="text-2xl font-bold text-gray-900 font-primary tracking-tight mb-1">
                         Welcome back
                     </h1>
@@ -119,7 +126,7 @@ export default function Login() {
                 {/* Card */}
                 <form
                     onSubmit={handleSubmit(handleLogin)}
-                    className="bg-white border border-gray-100 rounded-2xl shadow-sm p-8 space-y-4"
+                    className="bg-white border border-gray-200 rounded-2xl shadow-sm p-8 space-y-4"
                 >
                     {/* Email */}
                     <div>
@@ -156,7 +163,7 @@ export default function Login() {
                         {errors.email && (
                             <p
                                 id="login-email-error"
-                                className="text-xs text-red-400 mt-1"
+                                className="text-xs text-red-600 mt-1"
                             >
                                 {errors.email.message}
                             </p>
@@ -220,7 +227,7 @@ export default function Login() {
                         {errors.password && (
                             <p
                                 id="login-password-error"
-                                className="text-xs text-red-400 mt-1"
+                                className="text-xs text-red-600 mt-1"
                             >
                                 {errors.password.message}
                             </p>
@@ -257,7 +264,7 @@ export default function Login() {
                             ${
                                 !isSubmitting && !forgotPasswordLoading
                                     ? "bg-gray-900 hover:bg-gray-700 text-white cursor-pointer"
-                                    : "bg-gray-100 text-gray-300 cursor-not-allowed"
+                                    : "bg-gray-100 text-gray-400 cursor-not-allowed"
                             }`}
                     >
                         {isSubmitting ? (

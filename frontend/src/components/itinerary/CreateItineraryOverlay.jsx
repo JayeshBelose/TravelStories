@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { toast } from "react-toastify";
 import { ui } from "@/styles/uiPrimitives";
+import { hasRole } from "@/utils/roles";
 import ErrorState from "@/components/common/ErrorState";
 import DayCard from "@/components/itinerary/DayCard";
 import {
@@ -78,11 +79,11 @@ export default function CreateItineraryOverlay({
     }, []);
 
     // Allowing edit mode to both creator and Admin
-    const isEditMode = !!existingItinerary || user?.role === "admin";
+    const isEditMode = !!existingItinerary || hasRole(user, "admin");
 
     const isCreator =
         existingItinerary?.createdBy === user?.username ||
-        user?.role === "admin";
+        hasRole(user, "admin");
 
     const [itineraryId, setItineraryId] = useState(null);
     const [thumbnailFile, setThumbnailFile] = useState(null);
@@ -561,17 +562,14 @@ export default function CreateItineraryOverlay({
 
     if (loadingData || loadError) {
         return (
-            <div
-                className="fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-end z-50"
-                onClick={onClose}
-            >
+            <div className="fixed inset-0 bg-primary/60 backdrop-blur-[2px] flex justify-end z-50">
                 <div
                     ref={dialogRef}
                     tabIndex={-1}
                     role="dialog"
                     aria-modal="true"
                     aria-labelledby="create-itinerary-title"
-                    className="bg-white w-full max-w-xl h-full flex flex-col shadow-2xl overflow-hidden"
+                    className="bg-white w-full max-w-none md:max-w-xl h-full flex flex-col shadow-2xl overflow-hidden"
                     onClick={(e) => e.stopPropagation()}
                 >
                     <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 flex-shrink-0">
@@ -899,12 +897,9 @@ export default function CreateItineraryOverlay({
     };
 
     return (
-        <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-end z-50"
-            onClick={onClose}
-        >
+        <div className="fixed inset-0 bg-primary/60 backdrop-blur-[2px] flex justify-end z-50">
             <div
-                className="bg-white w-full max-w-xl h-full flex flex-col shadow-2xl overflow-hidden"
+                className="bg-white w-full max-w-none md:max-w-xl h-full flex flex-col shadow-2xl overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
@@ -926,7 +921,7 @@ export default function CreateItineraryOverlay({
                 {/* Scrollable Body */}
                 <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
                     {/* Thumbnail */}
-                    <div className="bg-gray-50 border border-gray-100 rounded-2xl overflow-hidden">
+                    <div className="bg-gray-50 border border-gray-200 rounded-2xl overflow-hidden">
                         {(thumbnailPreview ||
                             (isEditMode && existingItinerary)) && (
                             <div className="relative h-36 w-full">
@@ -982,7 +977,7 @@ export default function CreateItineraryOverlay({
                     </div>
 
                     {/* Itinerary Info */}
-                    <div className="bg-white border border-gray-100 rounded-2xl p-5 space-y-4">
+                    <div className="bg-white border border-gray-200 rounded-2xl p-5 space-y-4">
                         <SectionLabel>Basic Info</SectionLabel>
 
                         {/* Title */}
@@ -1010,7 +1005,7 @@ export default function CreateItineraryOverlay({
                             {errors.title && (
                                 <p
                                     id="itinerary-title-error"
-                                    className="text-xs text-red-400 mt-1"
+                                    className="text-xs text-red-600 mt-1"
                                 >
                                     {errors.title.message}
                                 </p>
@@ -1051,7 +1046,7 @@ export default function CreateItineraryOverlay({
                             {errors.place && (
                                 <p
                                     id="itinerary-place-error"
-                                    className="text-xs text-red-400 mt-1"
+                                    className="text-xs text-red-600 mt-1"
                                 >
                                     {errors.place.message}
                                 </p>
@@ -1098,7 +1093,7 @@ export default function CreateItineraryOverlay({
                             {errors.type && (
                                 <p
                                     id="itinerary-type-error"
-                                    className="text-xs text-red-400 mt-1"
+                                    className="text-xs text-red-600 mt-1"
                                 >
                                     {errors.type.message}
                                 </p>
@@ -1121,7 +1116,7 @@ export default function CreateItineraryOverlay({
                             />
 
                             {errors.startDate && (
-                                <p className="text-xs text-red-400 mt-1">
+                                <p className="text-xs text-red-600 mt-1">
                                     {errors.startDate.message}
                                 </p>
                             )}
@@ -1142,7 +1137,7 @@ export default function CreateItineraryOverlay({
                             />
 
                             {errors.endDate && (
-                                <p className="text-xs text-red-400 mt-1">
+                                <p className="text-xs text-red-600 mt-1">
                                     {errors.endDate.message}
                                 </p>
                             )}
@@ -1166,7 +1161,7 @@ export default function CreateItineraryOverlay({
                             />
 
                             {errors.description && (
-                                <p className="text-xs text-red-400 mt-1">
+                                <p className="text-xs text-red-600 mt-1">
                                     {errors.description.message}
                                 </p>
                             )}
@@ -1178,7 +1173,7 @@ export default function CreateItineraryOverlay({
                     </div>
 
                     {/* Members */}
-                    <div className="bg-white border border-gray-100 rounded-2xl p-5">
+                    <div className="bg-white border border-gray-200 rounded-2xl p-5">
                         <SectionLabel>Members</SectionLabel>
 
                         <div className="relative">
@@ -1199,7 +1194,7 @@ export default function CreateItineraryOverlay({
                         </div>
 
                         {filteredMembers.length > 0 && (
-                            <div className="mt-2 border border-gray-100 rounded-xl overflow-hidden">
+                            <div className="mt-2 border border-gray-200 rounded-xl overflow-hidden">
                                 {filteredMembers.map((member) => (
                                     <button
                                         key={member.userId}

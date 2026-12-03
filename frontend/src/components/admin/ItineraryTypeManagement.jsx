@@ -170,7 +170,7 @@ function ItineraryTypeManagement({
                                 value={newType}
                                 placeholder="New type name…"
                                 aria-label="New itinerary type name"
-                                className="w-full bg-transparent outline-none text-sm text-gray-700 placeholder:text-gray-300"
+                                className="w-full bg-transparent outline-none text-sm text-gray-700 placeholder:text-gray-400"
                                 onChange={(e) => setNewType(e.target.value)}
                                 onKeyDown={(e) => {
                                     if (e.key === "Enter") {

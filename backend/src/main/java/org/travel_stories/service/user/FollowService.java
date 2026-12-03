@@ -92,6 +92,21 @@ public class FollowService {
                     );
                 });
 
+        // Admin accounts are not discoverable, so they cannot be followed
+        // by regular users even if their id is known.
+        if (following.isAdmin() && !authorizationService.isCurrentUserAdmin()) {
+
+            log.warn(
+                    "User {} attempted to follow a non-community account {}.",
+                    followerId,
+                    followingId
+            );
+
+            throw new ResourceNotFoundException(
+                    "Following user not found."
+            );
+        }
+
 
         Follow follow = new Follow();
 
@@ -153,7 +168,11 @@ public class FollowService {
     @Transactional(readOnly = true)
     public List<FollowResponseDto> getFollowers(UUID userId) {
 
-        return followRepository.findFollowers(userId)
+        List<Follow> followers = authorizationService.isCurrentUserAdmin()
+                ? followRepository.findFollowers(userId)
+                : followRepository.findFollowersExcludingAdmins(userId);
+
+        return followers
                 .stream()
                 .map(follower -> new FollowResponseDto(
                         follower.getFollower().getUserId(),
@@ -166,7 +185,11 @@ public class FollowService {
     @Transactional(readOnly = true)
     public List<FollowResponseDto> getFollowing(UUID userId) {
 
-        return followRepository.findFollowing(userId)
+        List<Follow> following = authorizationService.isCurrentUserAdmin()
+                ? followRepository.findFollowing(userId)
+                : followRepository.findFollowingExcludingAdmins(userId);
+
+        return following
                 .stream()
                 .map(follower -> new FollowResponseDto(
                         follower.getFollowing().getUserId(),

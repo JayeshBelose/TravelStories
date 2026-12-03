@@ -1,3 +1,4 @@
+import { hasRole } from "@/utils/roles";
 import { useEffect, useState, useRef, useMemo, useCallback, memo } from "react";
 import { X, MapIcon } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
@@ -20,7 +21,7 @@ function UserItineraryListOverlay({ open, onClose, user }) {
     const isAdmin = useMemo(() => {
         try {
             const currentUser = JSON.parse(sessionStorage.getItem("user"));
-            return currentUser?.role === "admin";
+            return hasRole(currentUser, "admin");
         } catch {
             return false;
         }
@@ -137,7 +138,7 @@ function UserItineraryListOverlay({ open, onClose, user }) {
         <>
             {/* User Itinerary Dialog */}
             <div
-                className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-6"
+                className="fixed inset-0 bg-primary/60 backdrop-blur-[2px] z-50 flex items-center justify-center p-3 sm:p-6"
                 onClick={onClose}
                 role="presentation"
             >
@@ -178,7 +179,7 @@ function UserItineraryListOverlay({ open, onClose, user }) {
                                         aria-hidden="true"
                                     />
                                 ) : error ? (
-                                    <p className="text-xs text-red-400 font-medium">
+                                    <p className="text-xs text-red-600 font-medium">
                                         Unable to load
                                     </p>
                                 ) : (
@@ -210,7 +211,7 @@ function UserItineraryListOverlay({ open, onClose, user }) {
                         {loadingItineraries ? (
                             <div
                                 aria-label="Loading itineraries"
-                                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 p-6"
+                                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 p-4 sm:p-6"
                             >
                                 {Array.from({ length: 3 }).map((_, index) => (
                                     <div
@@ -257,7 +258,7 @@ function UserItineraryListOverlay({ open, onClose, user }) {
                                 </p>
                             </div>
                         ) : (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 p-6">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 p-4 sm:p-6">
                                 {itineraries.map((itinerary) => (
                                     <ItineraryCard
                                         key={itinerary.itineraryId}

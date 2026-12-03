@@ -199,15 +199,7 @@ export default function UserManagement() {
 
     return (
         <div>
-            {/* Header */}
-            <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-900 font-primary tracking-tight mb-1">
-                    User Management
-                </h1>
-                <p className="text-sm text-gray-400">
-                    Manage all platform users
-                </p>
-            </div>
+            <h1 className="sr-only">User Management</h1>
 
             {/* Search */}
             <div
@@ -218,7 +210,7 @@ export default function UserManagement() {
                     type="text"
                     aria-label="Search users by username or email"
                     placeholder="Search by username or email…"
-                    className="w-full bg-transparent outline-none text-sm text-gray-700 placeholder:text-gray-300"
+                    className="w-full bg-transparent outline-none text-sm text-gray-700 placeholder:text-gray-400"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                 />
@@ -235,7 +227,7 @@ export default function UserManagement() {
             </div>
 
             {/* Table */}
-            <div className="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden">
+            <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full min-w-[900px] text-sm">
                         <thead>

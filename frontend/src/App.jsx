@@ -24,6 +24,7 @@ import ItineraryManagement from "./pages/Admin/ItineraryManagement";
 
 import NotFound from "./pages/NotFound";
 import ProtectedRoute from "./components/common/ProtectedRoute";
+import { hasRole } from "./utils/roles";
 
 export default function App() {
     return (
@@ -42,7 +43,11 @@ function Router() {
 
     return (
         <>
-            <ToastContainer position="top-right" autoClose={3000} theme="colored" />
+            <ToastContainer
+                position="top-right"
+                autoClose={3000}
+                theme="colored"
+            />
             <Routes>
                 {/* Public routes */}
                 <Route path="/login" element={<Login />} />
@@ -54,7 +59,7 @@ function Router() {
                     path="/"
                     element={
                         user ? (
-                            user.role === "admin" ? (
+                            hasRole(user, "admin") ? (
                                 <Navigate to="/admin" replace />
                             ) : (
                                 <Navigate to="/user" replace />
@@ -79,7 +84,10 @@ function Router() {
                 <Route element={<ProtectedRoute role="admin" />}>
                     <Route path="/admin" element={<AdminLayout />}>
                         <Route index element={<Dashboard />} />
-                        <Route path="user-management" element={<UserManagement />} />
+                        <Route
+                            path="user-management"
+                            element={<UserManagement />}
+                        />
                         <Route
                             path="itinerary-management"
                             element={<ItineraryManagement />}
