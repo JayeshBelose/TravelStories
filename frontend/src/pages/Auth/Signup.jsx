@@ -40,7 +40,9 @@ export default function Signup() {
     });
 
     const handleSignup = async (data) => {
-        const loadingToast = toast.loading("Creating your account...");
+        const loadingToast = toast.loading(
+            "Creating your account..., Render cold start may take some time.",
+        );
 
         try {
             const result = await signupService({

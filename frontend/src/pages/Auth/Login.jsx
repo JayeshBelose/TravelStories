@@ -34,7 +34,9 @@ export default function Login() {
     });
 
     const handleLogin = async (data) => {
-        const loadingToast = toast.loading("Logging in...");
+        const loadingToast = toast.loading(
+            "Logging in..., Render cold start may take some time.",
+        );
 
         try {
             const result = await loginService({
